@@ -1,0 +1,49 @@
+=== C-- Compiler: Syntax Analysis Result ===
+
+Source file: tests\parser_tests\test03.c--
+Table: data/table.csv
+Grammar: data/grammar.txt
+
+=== Token Stream ===
+int	<KW,1>
+main	<KW,5>
+(	<SE,20>
+)	<SE,21>
+{	<SE,22>
+const	<KW,4>
+int	<KW,1>
+MAX	<IDN,MAX>
+=	<OP,11>
+100	<INT,100>
+;	<SE,24>
+const	<KW,4>
+int	<KW,1>
+MIN	<IDN,MIN>
+=	<OP,11>
+0	<INT,0>
+;	<SE,24>
+const	<KW,4>
+float	<KW,6>
+PI	<IDN,PI>
+=	<OP,11>
+3.14159	<FLOAT,3.14159>
+;	<SE,24>
+const	<KW,4>
+int	<KW,1>
+VAL	<IDN,VAL>
+=	<OP,11>
+42	<INT,42>
+;	<SE,24>
+return	<KW,3>
+0	<INT,0>
+;	<SE,24>
+}	<SE,23>
+EOF	<EOF,EOF>
+
+=== Syntax Analysis Result ===
+SUCCESS: Syntax analysis completed!
+
+Reduction sequence: output/parser_tests/test03_reductions.txt
+AST: output/parser_tests/test03_ast.txt
+
+=== Compilation Complete ===

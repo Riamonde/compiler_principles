@@ -1,0 +1,11 @@
+// Test 02: Variable Declarations with Initialization
+// 覆盖要求：② 变量定义的初始化（int a = 3;）
+
+int main() {
+    int a = 3;
+    int b = 10;
+    int c = a;
+    float x = 3.14;
+    float y = 2.5;
+    return 0;
+}

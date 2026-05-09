@@ -1,0 +1,83 @@
+1	Program#int	reduction 1 (Program -> compUnit EOF)
+2	compUnit#int	reduction 2 (compUnit -> topItem compUnit)
+3	topItem#int	reduction 4 (topItem -> int Ident topItemTail)
+4	int#int	move
+5	Ident#main	move
+6	topItemTail#(	reduction 8 (topItemTail -> ( funcFParamsOpt ) block)
+7	(#(	move
+8	funcFParamsOpt#)	reduction 29 (funcFParamsOpt -> $)
+9	)#)	move
+10	block#{	reduction 36 (block -> { blockItemList })
+11	{#{	move
+12	blockItemList#int	reduction 37 (blockItemList -> blockItem blockItemList)
+13	blockItem#int	reduction 39 (blockItem -> decl)
+14	decl#int	reduction 11 (decl -> varDecl)
+15	varDecl#int	reduction 17 (varDecl -> bType varDef varDefTail ;)
+16	bType#int	reduction 34 (bType -> int)
+17	int#int	move
+18	varDef#a	reduction 20 (varDef -> Ident)
+19	Ident#a	move
+20	varDefTail#;	reduction 19 (varDefTail -> $)
+21	;#;	move
+22	blockItemList#int	reduction 37 (blockItemList -> blockItem blockItemList)
+23	blockItem#int	reduction 39 (blockItem -> decl)
+24	decl#int	reduction 11 (decl -> varDecl)
+25	varDecl#int	reduction 17 (varDecl -> bType varDef varDefTail ;)
+26	bType#int	reduction 34 (bType -> int)
+27	int#int	move
+28	varDef#b	reduction 20 (varDef -> Ident)
+29	Ident#b	move
+30	varDefTail#;	reduction 19 (varDefTail -> $)
+31	;#;	move
+32	blockItemList#int	reduction 37 (blockItemList -> blockItem blockItemList)
+33	blockItem#int	reduction 39 (blockItem -> decl)
+34	decl#int	reduction 11 (decl -> varDecl)
+35	varDecl#int	reduction 17 (varDecl -> bType varDef varDefTail ;)
+36	bType#int	reduction 34 (bType -> int)
+37	int#int	move
+38	varDef#c	reduction 20 (varDef -> Ident)
+39	Ident#c	move
+40	varDefTail#;	reduction 19 (varDefTail -> $)
+41	;#;	move
+42	blockItemList#float	reduction 37 (blockItemList -> blockItem blockItemList)
+43	blockItem#float	reduction 39 (blockItem -> decl)
+44	decl#float	reduction 11 (decl -> varDecl)
+45	varDecl#float	reduction 17 (varDecl -> bType varDef varDefTail ;)
+46	bType#float	reduction 35 (bType -> float)
+47	float#float	move
+48	varDef#x	reduction 20 (varDef -> Ident)
+49	Ident#x	move
+50	varDefTail#;	reduction 19 (varDefTail -> $)
+51	;#;	move
+52	blockItemList#float	reduction 37 (blockItemList -> blockItem blockItemList)
+53	blockItem#float	reduction 39 (blockItem -> decl)
+54	decl#float	reduction 11 (decl -> varDecl)
+55	varDecl#float	reduction 17 (varDecl -> bType varDef varDefTail ;)
+56	bType#float	reduction 35 (bType -> float)
+57	float#float	move
+58	varDef#y	reduction 20 (varDef -> Ident)
+59	Ident#y	move
+60	varDefTail#;	reduction 19 (varDefTail -> $)
+61	;#;	move
+62	blockItemList#return	reduction 37 (blockItemList -> blockItem blockItemList)
+63	blockItem#return	reduction 40 (blockItem -> stmt)
+64	stmt#return	reduction 45 (stmt -> return expOpt ;)
+65	return#return	move
+66	expOpt#0	reduction 46 (expOpt -> exp)
+67	exp#0	reduction 50 (exp -> lOrExp)
+68	lOrExp#0	reduction 87 (lOrExp -> lAndExp)
+69	lAndExp#0	reduction 85 (lAndExp -> eqExp)
+70	eqExp#0	reduction 82 (eqExp -> relExp)
+71	relExp#0	reduction 77 (relExp -> addExp)
+72	addExp#0	reduction 74 (addExp -> mulExp)
+73	mulExp#0	reduction 70 (mulExp -> unaryExp)
+74	unaryExp#0	reduction 58 (unaryExp -> primaryExp)
+75	primaryExp#0	reduction 55 (primaryExp -> number)
+76	number#0	reduction 56 (number -> IntConst)
+77	IntConst#0	move
+78	;#;	move
+79	blockItemList#}	reduction 38 (blockItemList -> $)
+80	}#}	move
+81	compUnit#EOF	reduction 3 (compUnit -> $)
+82	EOF#EOF	move
+83	Program#EOF	accept

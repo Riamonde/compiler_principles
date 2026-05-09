@@ -1,0 +1,7 @@
+name	type	line	col
+N	IDN	2	13
+M	IDN	2	22
+rate	IDN	3	9
+base	IDN	3	22
+x	IDN	5	7
+y	IDN	5	15

@@ -1,0 +1,11 @@
+// Test 01: Basic Variable Declarations
+// 覆盖要求：① 变量定义的声明（int a;）
+
+int main() {
+    int a;
+    int b;
+    int c;
+    float x;
+    float y;
+    return 0;
+}

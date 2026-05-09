@@ -1,0 +1,51 @@
+// Test 08: Comprehensive Test
+// 综合测试：覆盖所有要求①-⑪
+
+const int MAX_VAL = 100;
+const int MIN_VAL = 0;
+
+int add(int a, int b) {
+    return a + b;
+}
+
+int multiply(int x, int y) {
+    return x * y;
+}
+
+int main() {
+    // 变量声明和初始化
+    int a = 10;
+    int b = 20;
+    int c;
+    
+    // 赋值
+    c = a;
+    c = b;
+    
+    // 二元运算
+    int sum = a + b;
+    int product = a * b;
+    
+    // 复合表达式
+    int complex = (a + b) * (c - a) / 2;
+    
+    // 单目运算
+    int neg = -a;
+    int pos = +b;
+    int not_zero = !0;
+    
+    // 比较运算
+    int is_greater = a > b;
+    int is_equal = (a == 10);
+    int not_equal = (a != b);
+    
+    // 逻辑运算
+    int and_result = (a > 0) && (b > 0);
+    int or_result = (a > 100) || (b > 15);
+    
+    // 函数调用
+    int add_result = add(a, b);
+    int mul_result = multiply(sum, product);
+    
+    return add_result;
+}

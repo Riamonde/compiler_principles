@@ -1,0 +1,10 @@
+// Test 03: Constant Declarations and Definitions
+// 覆盖要求：③ 常类型数据的声明和定义（const int a = 3;）
+
+int main() {
+    const int MAX = 100;
+    const int MIN = 0;
+    const float PI = 3.14159;
+    const int VAL = 42;
+    return 0;
+}

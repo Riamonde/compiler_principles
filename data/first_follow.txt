@@ -1,0 +1,95 @@
+FIRST sets
+FIRST(Program) = { EOF, const, float, int, void }
+FIRST(Program') = { EOF, const, float, int, void }
+FIRST(addExp) = { !, (, +, -, Ident, IntConst, floatConst }
+FIRST(bType) = { float, int }
+FIRST(block) = { { }
+FIRST(blockItem) = { !, (, +, -, ;, Ident, IntConst, const, float, floatConst, if, int, return, { }
+FIRST(blockItemList) = { !, $, (, +, -, ;, Ident, IntConst, const, float, floatConst, if, int, return, { }
+FIRST(compUnit) = { $, const, float, int, void }
+FIRST(cond) = { !, (, +, -, Ident, IntConst, floatConst }
+FIRST(constDecl) = { const }
+FIRST(constDef) = { Ident }
+FIRST(constDefTail) = { $, , }
+FIRST(constExp) = { !, (, +, -, Ident, IntConst, floatConst }
+FIRST(constInitVal) = { !, (, +, -, Ident, IntConst, floatConst }
+FIRST(decl) = { const, float, int }
+FIRST(elseOpt) = { $, else }
+FIRST(eqExp) = { !, (, +, -, Ident, IntConst, floatConst }
+FIRST(exp) = { !, (, +, -, Ident, IntConst, floatConst }
+FIRST(expOpt) = { !, $, (, +, -, Ident, IntConst, floatConst }
+FIRST(funcDef) = { int, void }
+FIRST(funcFParam) = { float, int }
+FIRST(funcFParamTail) = { $, , }
+FIRST(funcFParams) = { float, int }
+FIRST(funcFParamsOpt) = { $, float, int }
+FIRST(funcRParam) = { !, (, +, -, Ident, IntConst, floatConst }
+FIRST(funcRParamTail) = { $, , }
+FIRST(funcRParams) = { !, (, +, -, Ident, IntConst, floatConst }
+FIRST(funcRParamsOpt) = { !, $, (, +, -, Ident, IntConst, floatConst }
+FIRST(initVal) = { !, (, +, -, Ident, IntConst, floatConst }
+FIRST(lAndExp) = { !, (, +, -, Ident, IntConst, floatConst }
+FIRST(lOrExp) = { !, (, +, -, Ident, IntConst, floatConst }
+FIRST(lVal) = { Ident }
+FIRST(mulExp) = { !, (, +, -, Ident, IntConst, floatConst }
+FIRST(number) = { IntConst, floatConst }
+FIRST(primaryExp) = { (, Ident, IntConst, floatConst }
+FIRST(relExp) = { !, (, +, -, Ident, IntConst, floatConst }
+FIRST(stmt) = { !, (, +, -, ;, Ident, IntConst, floatConst, if, return, { }
+FIRST(topItem) = { const, float, int, void }
+FIRST(topItemTail) = { (, ,, ;, = }
+FIRST(unaryExp) = { !, (, +, -, Ident, IntConst, floatConst }
+FIRST(unaryOp) = { !, +, - }
+FIRST(varDecl) = { float, int }
+FIRST(varDeclTailAfter) = { ,, ;, = }
+FIRST(varDef) = { Ident }
+FIRST(varDefInitOpt) = { $, = }
+FIRST(varDefTail) = { $, , }
+
+FOLLOW sets
+FOLLOW(Program) = { EOF }
+FOLLOW(Program') = {  }
+FOLLOW(addExp) = { !=, &&, ), +, ,, -, ;, <, <=, ==, >, >=, || }
+FOLLOW(bType) = { Ident }
+FOLLOW(block) = { !, (, +, -, ;, EOF, Ident, IntConst, const, else, float, floatConst, if, int, return, void, {, } }
+FOLLOW(blockItem) = { !, (, +, -, ;, Ident, IntConst, const, float, floatConst, if, int, return, {, } }
+FOLLOW(blockItemList) = { } }
+FOLLOW(compUnit) = { EOF }
+FOLLOW(cond) = { ) }
+FOLLOW(constDecl) = { !, (, +, -, ;, EOF, Ident, IntConst, const, float, floatConst, if, int, return, void, {, } }
+FOLLOW(constDef) = { ,, ; }
+FOLLOW(constDefTail) = { ; }
+FOLLOW(constExp) = { ,, ; }
+FOLLOW(constInitVal) = { ,, ; }
+FOLLOW(decl) = { !, (, +, -, ;, Ident, IntConst, const, float, floatConst, if, int, return, {, } }
+FOLLOW(elseOpt) = { !, (, +, -, ;, Ident, IntConst, const, else, float, floatConst, if, int, return, {, } }
+FOLLOW(eqExp) = { !=, &&, ), ,, ;, ==, || }
+FOLLOW(exp) = { ), ,, ; }
+FOLLOW(expOpt) = { ; }
+FOLLOW(funcDef) = {  }
+FOLLOW(funcFParam) = { ), , }
+FOLLOW(funcFParamTail) = { ) }
+FOLLOW(funcFParams) = { ) }
+FOLLOW(funcFParamsOpt) = { ) }
+FOLLOW(funcRParam) = { ), , }
+FOLLOW(funcRParamTail) = { ) }
+FOLLOW(funcRParams) = { ) }
+FOLLOW(funcRParamsOpt) = { ) }
+FOLLOW(initVal) = { ,, ; }
+FOLLOW(lAndExp) = { &&, ), ,, ;, || }
+FOLLOW(lOrExp) = { ), ,, ;, || }
+FOLLOW(lVal) = { !=, %, &&, ), *, +, ,, -, /, ;, <, <=, =, ==, >, >=, || }
+FOLLOW(mulExp) = { !=, %, &&, ), *, +, ,, -, /, ;, <, <=, ==, >, >=, || }
+FOLLOW(number) = { !=, %, &&, ), *, +, ,, -, /, ;, <, <=, ==, >, >=, || }
+FOLLOW(primaryExp) = { !=, %, &&, ), *, +, ,, -, /, ;, <, <=, ==, >, >=, || }
+FOLLOW(relExp) = { !=, &&, ), ,, ;, <, <=, ==, >, >=, || }
+FOLLOW(stmt) = { !, (, +, -, ;, Ident, IntConst, const, else, float, floatConst, if, int, return, {, } }
+FOLLOW(topItem) = { EOF, const, float, int, void }
+FOLLOW(topItemTail) = { EOF, const, float, int, void }
+FOLLOW(unaryExp) = { !=, %, &&, ), *, +, ,, -, /, ;, <, <=, ==, >, >=, || }
+FOLLOW(unaryOp) = { !, (, +, -, Ident, IntConst, floatConst }
+FOLLOW(varDecl) = { !, (, +, -, ;, Ident, IntConst, const, float, floatConst, if, int, return, {, } }
+FOLLOW(varDeclTailAfter) = { EOF, const, float, int, void }
+FOLLOW(varDef) = { ,, ; }
+FOLLOW(varDefInitOpt) = { ,, ; }
+FOLLOW(varDefTail) = { ; }

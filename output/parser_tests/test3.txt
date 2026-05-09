@@ -1,0 +1,70 @@
+=== C-- Compiler: Syntax Analysis Result ===
+
+Source file: tests\parser_tests\test3.c--
+Table: data/table.csv
+Grammar: data/grammar.txt
+
+=== Token Stream ===
+int	<KW,1>
+factorial	<IDN,factorial>
+(	<SE,20>
+int	<KW,1>
+n	<IDN,n>
+)	<SE,21>
+{	<SE,22>
+if	<KW,7>
+(	<SE,20>
+n	<IDN,n>
+<=	<OP,15>
+1	<INT,1>
+)	<SE,21>
+{	<SE,22>
+return	<KW,3>
+1	<INT,1>
+;	<SE,24>
+}	<SE,23>
+else	<KW,8>
+{	<SE,22>
+return	<KW,3>
+n	<IDN,n>
+*	<OP,8>
+factorial	<IDN,factorial>
+(	<SE,20>
+n	<IDN,n>
+-	<OP,7>
+1	<INT,1>
+)	<SE,21>
+;	<SE,24>
+}	<SE,23>
+}	<SE,23>
+int	<KW,1>
+main	<KW,5>
+(	<SE,20>
+)	<SE,21>
+{	<SE,22>
+int	<KW,1>
+num	<IDN,num>
+=	<OP,11>
+5	<INT,5>
+;	<SE,24>
+int	<KW,1>
+result	<IDN,result>
+=	<OP,11>
+factorial	<IDN,factorial>
+(	<SE,20>
+num	<IDN,num>
+)	<SE,21>
+;	<SE,24>
+return	<KW,3>
+result	<IDN,result>
+;	<SE,24>
+}	<SE,23>
+EOF	<EOF,EOF>
+
+=== Syntax Analysis Result ===
+SUCCESS: Syntax analysis completed!
+
+Reduction sequence: output/parser_tests/test3_reductions.txt
+AST: output/parser_tests/test3_ast.txt
+
+=== Compilation Complete ===

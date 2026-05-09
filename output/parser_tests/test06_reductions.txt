@@ -1,0 +1,288 @@
+1	Program#int	reduction 1 (Program -> compUnit EOF)
+2	compUnit#int	reduction 2 (compUnit -> topItem compUnit)
+3	topItem#int	reduction 4 (topItem -> int Ident topItemTail)
+4	int#int	move
+5	Ident#main	move
+6	topItemTail#(	reduction 8 (topItemTail -> ( funcFParamsOpt ) block)
+7	(#(	move
+8	funcFParamsOpt#)	reduction 29 (funcFParamsOpt -> $)
+9	)#)	move
+10	block#{	reduction 36 (block -> { blockItemList })
+11	{#{	move
+12	blockItemList#int	reduction 37 (blockItemList -> blockItem blockItemList)
+13	blockItem#int	reduction 39 (blockItem -> decl)
+14	decl#int	reduction 11 (decl -> varDecl)
+15	varDecl#int	reduction 17 (varDecl -> bType varDef varDefTail ;)
+16	bType#int	reduction 34 (bType -> int)
+17	int#int	move
+18	varDef#a	reduction 21 (varDef -> Ident = initVal)
+19	Ident#a	move
+20	=#=	move
+21	initVal#3	reduction 25 (initVal -> exp)
+22	exp#3	reduction 50 (exp -> lOrExp)
+23	lOrExp#3	reduction 87 (lOrExp -> lAndExp)
+24	lAndExp#3	reduction 85 (lAndExp -> eqExp)
+25	eqExp#3	reduction 82 (eqExp -> relExp)
+26	relExp#3	reduction 77 (relExp -> addExp)
+27	addExp#3	reduction 75 (addExp -> addExp + mulExp)
+28	addExp#3	reduction 74 (addExp -> mulExp)
+29	mulExp#3	reduction 70 (mulExp -> unaryExp)
+30	unaryExp#3	reduction 58 (unaryExp -> primaryExp)
+31	primaryExp#3	reduction 55 (primaryExp -> number)
+32	number#3	reduction 56 (number -> IntConst)
+33	IntConst#3	move
+34	+#+	move
+35	mulExp#4	reduction 70 (mulExp -> unaryExp)
+36	unaryExp#4	reduction 58 (unaryExp -> primaryExp)
+37	primaryExp#4	reduction 55 (primaryExp -> number)
+38	number#4	reduction 56 (number -> IntConst)
+39	IntConst#4	move
+40	varDefTail#;	reduction 19 (varDefTail -> $)
+41	;#;	move
+42	blockItemList#int	reduction 37 (blockItemList -> blockItem blockItemList)
+43	blockItem#int	reduction 39 (blockItem -> decl)
+44	decl#int	reduction 11 (decl -> varDecl)
+45	varDecl#int	reduction 17 (varDecl -> bType varDef varDefTail ;)
+46	bType#int	reduction 34 (bType -> int)
+47	int#int	move
+48	varDef#b	reduction 21 (varDef -> Ident = initVal)
+49	Ident#b	move
+50	=#=	move
+51	initVal#a	reduction 25 (initVal -> exp)
+52	exp#a	reduction 50 (exp -> lOrExp)
+53	lOrExp#a	reduction 87 (lOrExp -> lAndExp)
+54	lAndExp#a	reduction 85 (lAndExp -> eqExp)
+55	eqExp#a	reduction 82 (eqExp -> relExp)
+56	relExp#a	reduction 77 (relExp -> addExp)
+57	addExp#a	reduction 74 (addExp -> mulExp)
+58	mulExp#a	reduction 71 (mulExp -> mulExp * unaryExp)
+59	mulExp#a	reduction 70 (mulExp -> unaryExp)
+60	unaryExp#a	reduction 58 (unaryExp -> primaryExp)
+61	primaryExp#a	reduction 54 (primaryExp -> lVal)
+62	lVal#a	reduction 52 (lVal -> Ident)
+63	Ident#a	move
+64	*#*	move
+65	unaryExp#2	reduction 58 (unaryExp -> primaryExp)
+66	primaryExp#2	reduction 55 (primaryExp -> number)
+67	number#2	reduction 56 (number -> IntConst)
+68	IntConst#2	move
+69	varDefTail#;	reduction 19 (varDefTail -> $)
+70	;#;	move
+71	blockItemList#int	reduction 37 (blockItemList -> blockItem blockItemList)
+72	blockItem#int	reduction 39 (blockItem -> decl)
+73	decl#int	reduction 11 (decl -> varDecl)
+74	varDecl#int	reduction 17 (varDecl -> bType varDef varDefTail ;)
+75	bType#int	reduction 34 (bType -> int)
+76	int#int	move
+77	varDef#c	reduction 21 (varDef -> Ident = initVal)
+78	Ident#c	move
+79	=#=	move
+80	initVal#(	reduction 25 (initVal -> exp)
+81	exp#(	reduction 50 (exp -> lOrExp)
+82	lOrExp#(	reduction 87 (lOrExp -> lAndExp)
+83	lAndExp#(	reduction 85 (lAndExp -> eqExp)
+84	eqExp#(	reduction 82 (eqExp -> relExp)
+85	relExp#(	reduction 77 (relExp -> addExp)
+86	addExp#(	reduction 74 (addExp -> mulExp)
+87	mulExp#(	reduction 71 (mulExp -> mulExp * unaryExp)
+88	mulExp#(	reduction 70 (mulExp -> unaryExp)
+89	unaryExp#(	reduction 58 (unaryExp -> primaryExp)
+90	primaryExp#(	reduction 53 (primaryExp -> ( exp ))
+91	(#(	move
+92	exp#a	reduction 50 (exp -> lOrExp)
+93	lOrExp#a	reduction 87 (lOrExp -> lAndExp)
+94	lAndExp#a	reduction 85 (lAndExp -> eqExp)
+95	eqExp#a	reduction 82 (eqExp -> relExp)
+96	relExp#a	reduction 77 (relExp -> addExp)
+97	addExp#a	reduction 75 (addExp -> addExp + mulExp)
+98	addExp#a	reduction 74 (addExp -> mulExp)
+99	mulExp#a	reduction 70 (mulExp -> unaryExp)
+100	unaryExp#a	reduction 58 (unaryExp -> primaryExp)
+101	primaryExp#a	reduction 54 (primaryExp -> lVal)
+102	lVal#a	reduction 52 (lVal -> Ident)
+103	Ident#a	move
+104	+#+	move
+105	mulExp#b	reduction 70 (mulExp -> unaryExp)
+106	unaryExp#b	reduction 58 (unaryExp -> primaryExp)
+107	primaryExp#b	reduction 54 (primaryExp -> lVal)
+108	lVal#b	reduction 52 (lVal -> Ident)
+109	Ident#b	move
+110	)#)	move
+111	*#*	move
+112	unaryExp#3	reduction 58 (unaryExp -> primaryExp)
+113	primaryExp#3	reduction 55 (primaryExp -> number)
+114	number#3	reduction 56 (number -> IntConst)
+115	IntConst#3	move
+116	varDefTail#;	reduction 19 (varDefTail -> $)
+117	;#;	move
+118	blockItemList#int	reduction 37 (blockItemList -> blockItem blockItemList)
+119	blockItem#int	reduction 39 (blockItem -> decl)
+120	decl#int	reduction 11 (decl -> varDecl)
+121	varDecl#int	reduction 17 (varDecl -> bType varDef varDefTail ;)
+122	bType#int	reduction 34 (bType -> int)
+123	int#int	move
+124	varDef#d	reduction 21 (varDef -> Ident = initVal)
+125	Ident#d	move
+126	=#=	move
+127	initVal#-	reduction 25 (initVal -> exp)
+128	exp#-	reduction 50 (exp -> lOrExp)
+129	lOrExp#-	reduction 87 (lOrExp -> lAndExp)
+130	lAndExp#-	reduction 85 (lAndExp -> eqExp)
+131	eqExp#-	reduction 82 (eqExp -> relExp)
+132	relExp#-	reduction 77 (relExp -> addExp)
+133	addExp#-	reduction 74 (addExp -> mulExp)
+134	mulExp#-	reduction 70 (mulExp -> unaryExp)
+135	unaryExp#-	reduction 60 (unaryExp -> unaryOp unaryExp)
+136	unaryOp#-	reduction 62 (unaryOp -> -)
+137	-#-	move
+138	unaryExp#5	reduction 58 (unaryExp -> primaryExp)
+139	primaryExp#5	reduction 55 (primaryExp -> number)
+140	number#5	reduction 56 (number -> IntConst)
+141	IntConst#5	move
+142	varDefTail#;	reduction 19 (varDefTail -> $)
+143	;#;	move
+144	blockItemList#int	reduction 37 (blockItemList -> blockItem blockItemList)
+145	blockItem#int	reduction 39 (blockItem -> decl)
+146	decl#int	reduction 11 (decl -> varDecl)
+147	varDecl#int	reduction 17 (varDecl -> bType varDef varDefTail ;)
+148	bType#int	reduction 34 (bType -> int)
+149	int#int	move
+150	varDef#e	reduction 21 (varDef -> Ident = initVal)
+151	Ident#e	move
+152	=#=	move
+153	initVal#+	reduction 25 (initVal -> exp)
+154	exp#+	reduction 50 (exp -> lOrExp)
+155	lOrExp#+	reduction 87 (lOrExp -> lAndExp)
+156	lAndExp#+	reduction 85 (lAndExp -> eqExp)
+157	eqExp#+	reduction 82 (eqExp -> relExp)
+158	relExp#+	reduction 77 (relExp -> addExp)
+159	addExp#+	reduction 74 (addExp -> mulExp)
+160	mulExp#+	reduction 70 (mulExp -> unaryExp)
+161	unaryExp#+	reduction 60 (unaryExp -> unaryOp unaryExp)
+162	unaryOp#+	reduction 61 (unaryOp -> +)
+163	+#+	move
+164	unaryExp#10	reduction 58 (unaryExp -> primaryExp)
+165	primaryExp#10	reduction 55 (primaryExp -> number)
+166	number#10	reduction 56 (number -> IntConst)
+167	IntConst#10	move
+168	varDefTail#;	reduction 19 (varDefTail -> $)
+169	;#;	move
+170	blockItemList#int	reduction 37 (blockItemList -> blockItem blockItemList)
+171	blockItem#int	reduction 39 (blockItem -> decl)
+172	decl#int	reduction 11 (decl -> varDecl)
+173	varDecl#int	reduction 17 (varDecl -> bType varDef varDefTail ;)
+174	bType#int	reduction 34 (bType -> int)
+175	int#int	move
+176	varDef#f	reduction 21 (varDef -> Ident = initVal)
+177	Ident#f	move
+178	=#=	move
+179	initVal#!	reduction 25 (initVal -> exp)
+180	exp#!	reduction 50 (exp -> lOrExp)
+181	lOrExp#!	reduction 87 (lOrExp -> lAndExp)
+182	lAndExp#!	reduction 85 (lAndExp -> eqExp)
+183	eqExp#!	reduction 82 (eqExp -> relExp)
+184	relExp#!	reduction 77 (relExp -> addExp)
+185	addExp#!	reduction 74 (addExp -> mulExp)
+186	mulExp#!	reduction 70 (mulExp -> unaryExp)
+187	unaryExp#!	reduction 60 (unaryExp -> unaryOp unaryExp)
+188	unaryOp#!	reduction 63 (unaryOp -> !)
+189	!#!	move
+190	unaryExp#0	reduction 58 (unaryExp -> primaryExp)
+191	primaryExp#0	reduction 55 (primaryExp -> number)
+192	number#0	reduction 56 (number -> IntConst)
+193	IntConst#0	move
+194	varDefTail#;	reduction 19 (varDefTail -> $)
+195	;#;	move
+196	blockItemList#int	reduction 37 (blockItemList -> blockItem blockItemList)
+197	blockItem#int	reduction 39 (blockItem -> decl)
+198	decl#int	reduction 11 (decl -> varDecl)
+199	varDecl#int	reduction 17 (varDecl -> bType varDef varDefTail ;)
+200	bType#int	reduction 34 (bType -> int)
+201	int#int	move
+202	varDef#g	reduction 21 (varDef -> Ident = initVal)
+203	Ident#g	move
+204	=#=	move
+205	initVal#(	reduction 25 (initVal -> exp)
+206	exp#(	reduction 50 (exp -> lOrExp)
+207	lOrExp#(	reduction 87 (lOrExp -> lAndExp)
+208	lAndExp#(	reduction 85 (lAndExp -> eqExp)
+209	eqExp#(	reduction 82 (eqExp -> relExp)
+210	relExp#(	reduction 77 (relExp -> addExp)
+211	addExp#(	reduction 74 (addExp -> mulExp)
+212	mulExp#(	reduction 72 (mulExp -> mulExp / unaryExp)
+213	mulExp#(	reduction 71 (mulExp -> mulExp * unaryExp)
+214	mulExp#(	reduction 70 (mulExp -> unaryExp)
+215	unaryExp#(	reduction 58 (unaryExp -> primaryExp)
+216	primaryExp#(	reduction 53 (primaryExp -> ( exp ))
+217	(#(	move
+218	exp#a	reduction 50 (exp -> lOrExp)
+219	lOrExp#a	reduction 87 (lOrExp -> lAndExp)
+220	lAndExp#a	reduction 85 (lAndExp -> eqExp)
+221	eqExp#a	reduction 82 (eqExp -> relExp)
+222	relExp#a	reduction 77 (relExp -> addExp)
+223	addExp#a	reduction 75 (addExp -> addExp + mulExp)
+224	addExp#a	reduction 74 (addExp -> mulExp)
+225	mulExp#a	reduction 70 (mulExp -> unaryExp)
+226	unaryExp#a	reduction 58 (unaryExp -> primaryExp)
+227	primaryExp#a	reduction 54 (primaryExp -> lVal)
+228	lVal#a	reduction 52 (lVal -> Ident)
+229	Ident#a	move
+230	+#+	move
+231	mulExp#b	reduction 70 (mulExp -> unaryExp)
+232	unaryExp#b	reduction 58 (unaryExp -> primaryExp)
+233	primaryExp#b	reduction 54 (primaryExp -> lVal)
+234	lVal#b	reduction 52 (lVal -> Ident)
+235	Ident#b	move
+236	)#)	move
+237	*#*	move
+238	unaryExp#(	reduction 58 (unaryExp -> primaryExp)
+239	primaryExp#(	reduction 53 (primaryExp -> ( exp ))
+240	(#(	move
+241	exp#c	reduction 50 (exp -> lOrExp)
+242	lOrExp#c	reduction 87 (lOrExp -> lAndExp)
+243	lAndExp#c	reduction 85 (lAndExp -> eqExp)
+244	eqExp#c	reduction 82 (eqExp -> relExp)
+245	relExp#c	reduction 77 (relExp -> addExp)
+246	addExp#c	reduction 76 (addExp -> addExp - mulExp)
+247	addExp#c	reduction 74 (addExp -> mulExp)
+248	mulExp#c	reduction 70 (mulExp -> unaryExp)
+249	unaryExp#c	reduction 58 (unaryExp -> primaryExp)
+250	primaryExp#c	reduction 54 (primaryExp -> lVal)
+251	lVal#c	reduction 52 (lVal -> Ident)
+252	Ident#c	move
+253	-#-	move
+254	mulExp#d	reduction 70 (mulExp -> unaryExp)
+255	unaryExp#d	reduction 58 (unaryExp -> primaryExp)
+256	primaryExp#d	reduction 54 (primaryExp -> lVal)
+257	lVal#d	reduction 52 (lVal -> Ident)
+258	Ident#d	move
+259	)#)	move
+260	/#/	move
+261	unaryExp#2	reduction 58 (unaryExp -> primaryExp)
+262	primaryExp#2	reduction 55 (primaryExp -> number)
+263	number#2	reduction 56 (number -> IntConst)
+264	IntConst#2	move
+265	varDefTail#;	reduction 19 (varDefTail -> $)
+266	;#;	move
+267	blockItemList#return	reduction 37 (blockItemList -> blockItem blockItemList)
+268	blockItem#return	reduction 40 (blockItem -> stmt)
+269	stmt#return	reduction 45 (stmt -> return expOpt ;)
+270	return#return	move
+271	expOpt#g	reduction 46 (expOpt -> exp)
+272	exp#g	reduction 50 (exp -> lOrExp)
+273	lOrExp#g	reduction 87 (lOrExp -> lAndExp)
+274	lAndExp#g	reduction 85 (lAndExp -> eqExp)
+275	eqExp#g	reduction 82 (eqExp -> relExp)
+276	relExp#g	reduction 77 (relExp -> addExp)
+277	addExp#g	reduction 74 (addExp -> mulExp)
+278	mulExp#g	reduction 70 (mulExp -> unaryExp)
+279	unaryExp#g	reduction 58 (unaryExp -> primaryExp)
+280	primaryExp#g	reduction 54 (primaryExp -> lVal)
+281	lVal#g	reduction 52 (lVal -> Ident)
+282	Ident#g	move
+283	;#;	move
+284	blockItemList#}	reduction 38 (blockItemList -> $)
+285	}#}	move
+286	compUnit#EOF	reduction 3 (compUnit -> $)
+287	EOF#EOF	move
+288	Program#EOF	accept

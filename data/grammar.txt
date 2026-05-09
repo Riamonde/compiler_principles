@@ -1,0 +1,98 @@
+# C-- grammar (close to assignment appendix)
+Program -> compUnit EOF
+compUnit -> topItem compUnit
+compUnit -> $
+topItem -> int Ident topItemTail
+topItem -> void Ident ( funcFParamsOpt ) block
+topItem -> float Ident varDeclTailAfter
+topItem -> constDecl
+topItemTail -> ( funcFParamsOpt ) block
+topItemTail -> varDeclTailAfter
+
+decl -> constDecl
+decl -> varDecl
+
+constDecl -> const bType constDef constDefTail ;
+constDefTail -> , constDef constDefTail
+constDefTail -> $
+constDef -> Ident = constInitVal
+constInitVal -> constExp
+
+varDecl -> bType varDef varDefTail ;
+varDefTail -> , varDef varDefTail
+varDefTail -> $
+varDef -> Ident
+varDef -> Ident = initVal
+varDeclTailAfter -> varDefInitOpt varDefTail ;
+varDefInitOpt -> = initVal
+varDefInitOpt -> $
+initVal -> exp
+
+funcDef -> void Ident ( funcFParamsOpt ) block
+funcDef -> int Ident ( funcFParamsOpt ) block
+funcFParamsOpt -> funcFParams
+funcFParamsOpt -> $
+funcFParams -> funcFParam funcFParamTail
+funcFParamTail -> , funcFParam funcFParamTail
+funcFParamTail -> $
+funcFParam -> bType Ident
+
+bType -> int
+bType -> float
+
+block -> { blockItemList }
+blockItemList -> blockItem blockItemList
+blockItemList -> $
+blockItem -> decl
+blockItem -> stmt
+
+stmt -> lVal = exp ;
+stmt -> expOpt ;
+stmt -> block
+stmt -> if ( cond ) stmt elseOpt
+stmt -> return expOpt ;
+expOpt -> exp
+expOpt -> $
+elseOpt -> else stmt
+elseOpt -> $
+
+exp -> lOrExp
+cond -> lOrExp
+lVal -> Ident
+primaryExp -> ( exp )
+primaryExp -> lVal
+primaryExp -> number
+number -> IntConst
+number -> floatConst
+unaryExp -> primaryExp
+unaryExp -> Ident ( funcRParamsOpt )
+unaryExp -> unaryOp unaryExp
+unaryOp -> +
+unaryOp -> -
+unaryOp -> !
+funcRParamsOpt -> funcRParams
+funcRParamsOpt -> $
+funcRParams -> funcRParam funcRParamTail
+funcRParamTail -> , funcRParam funcRParamTail
+funcRParamTail -> $
+funcRParam -> exp
+mulExp -> unaryExp
+mulExp -> mulExp * unaryExp
+mulExp -> mulExp / unaryExp
+mulExp -> mulExp % unaryExp
+addExp -> mulExp
+addExp -> addExp + mulExp
+addExp -> addExp - mulExp
+relExp -> addExp
+relExp -> relExp < addExp
+relExp -> relExp > addExp
+relExp -> relExp <= addExp
+relExp -> relExp >= addExp
+eqExp -> relExp
+eqExp -> eqExp == relExp
+eqExp -> eqExp != relExp
+lAndExp -> eqExp
+lAndExp -> lAndExp && eqExp
+lOrExp -> lAndExp
+lOrExp -> lOrExp || lAndExp
+constExp -> addExp

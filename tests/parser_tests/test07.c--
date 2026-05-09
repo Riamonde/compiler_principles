@@ -1,0 +1,20 @@
+// Test 07: Comparison and Logical Operators
+// 覆盖要求：⑩ 大小比较 ⑪ 双目运算符（|| && <= == !=）
+
+int main() {
+    int a = 5;
+    int b = 10;
+    
+    int c = a > b;
+    int d = a >= 5;
+    int e = a < b;
+    int f = a <= 5;
+    
+    int g = (a == 5);
+    int h = (a != b);
+    
+    int i = (a > 0) && (b > 0);
+    int j = (a > 10) || (b > 5);
+    
+    return a + b;
+}

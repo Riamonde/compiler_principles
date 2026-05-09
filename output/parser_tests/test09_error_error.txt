@@ -1,0 +1,4 @@
+=== Syntax Analysis Error ===
+Source file: tests\parser_tests\test09_error.c--
+
+Error: Syntax error at line 6, col 5: 'int'

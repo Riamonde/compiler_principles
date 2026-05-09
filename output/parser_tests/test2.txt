@@ -1,0 +1,85 @@
+=== C-- Compiler: Syntax Analysis Result ===
+
+Source file: tests\parser_tests\test2.c--
+Table: data/table.csv
+Grammar: data/grammar.txt
+
+=== Token Stream ===
+const	<KW,4>
+int	<KW,1>
+MAX	<IDN,MAX>
+=	<OP,11>
+100	<INT,100>
+;	<SE,24>
+int	<KW,1>
+add	<IDN,add>
+(	<SE,20>
+int	<KW,1>
+a	<IDN,a>
+,	<SE,25>
+int	<KW,1>
+b	<IDN,b>
+)	<SE,21>
+{	<SE,22>
+return	<KW,3>
+a	<IDN,a>
++	<OP,6>
+b	<IDN,b>
+;	<SE,24>
+}	<SE,23>
+void	<KW,2>
+main	<KW,5>
+(	<SE,20>
+)	<SE,21>
+{	<SE,22>
+int	<KW,1>
+x	<IDN,x>
+=	<OP,11>
+5	<INT,5>
+;	<SE,24>
+int	<KW,1>
+y	<IDN,y>
+=	<OP,11>
+10	<INT,10>
+;	<SE,24>
+int	<KW,1>
+result	<IDN,result>
+=	<OP,11>
+add	<IDN,add>
+(	<SE,20>
+x	<IDN,x>
+,	<SE,25>
+y	<IDN,y>
+)	<SE,21>
+;	<SE,24>
+if	<KW,7>
+(	<SE,20>
+result	<IDN,result>
+>	<OP,12>
+MAX	<IDN,MAX>
+)	<SE,21>
+{	<SE,22>
+return	<KW,3>
+;	<SE,24>
+}	<SE,23>
+else	<KW,8>
+{	<SE,22>
+x	<IDN,x>
+=	<OP,11>
+x	<IDN,x>
++	<OP,6>
+1	<INT,1>
+;	<SE,24>
+}	<SE,23>
+return	<KW,3>
+;	<SE,24>
+}	<SE,23>
+EOF	<EOF,EOF>
+
+=== Syntax Analysis Result ===
+SUCCESS: Syntax analysis completed!
+
+Reduction sequence: output/parser_tests/test2_reductions.txt
+AST: output/parser_tests/test2_ast.txt
+
+=== Compilation Complete ===

@@ -1,0 +1,20 @@
+=== Test Summary ===
+
+Total files: 13
+Successful: 12
+Failed: 1
+
+=== Test Files ===
+tests\parser_tests\test.c--
+tests\parser_tests\test01.c--
+tests\parser_tests\test02.c--
+tests\parser_tests\test03.c--
+tests\parser_tests\test04.c--
+tests\parser_tests\test05.c--
+tests\parser_tests\test06.c--
+tests\parser_tests\test07.c--
+tests\parser_tests\test08.c--
+tests\parser_tests\test09_error.c--
+tests\parser_tests\test1.c--
+tests\parser_tests\test2.c--
+tests\parser_tests\test3.c--

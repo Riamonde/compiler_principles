@@ -1,0 +1,7 @@
+name	type	line	col
+_X1	IDN	2	13
+y	IDN	2	24
+Pi	IDN	3	9
+rate	IDN	3	21
+A	IDN	4	7
+B	IDN	4	15

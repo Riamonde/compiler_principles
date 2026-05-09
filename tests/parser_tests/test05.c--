@@ -1,0 +1,16 @@
+// Test 05: Function Definition with Parameters
+// 覆盖要求：⑤ 函数名称，返回值类型 ⑥ 函数传入参数的创建，管理
+
+int add(int a, int b) {
+    int result;
+    result = a + b;
+    return result;
+}
+
+int main() {
+    int x = 5;
+    int y = 10;
+    int sum;
+    sum = add(x, y);
+    return sum;
+}

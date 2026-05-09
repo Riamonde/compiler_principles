@@ -1,0 +1,113 @@
+=== C-- Compiler: Syntax Analysis Result ===
+
+Source file: tests\parser_tests\test07.c--
+Table: data/table.csv
+Grammar: data/grammar.txt
+
+=== Token Stream ===
+int	<KW,1>
+main	<KW,5>
+(	<SE,20>
+)	<SE,21>
+{	<SE,22>
+int	<KW,1>
+a	<IDN,a>
+=	<OP,11>
+5	<INT,5>
+;	<SE,24>
+int	<KW,1>
+b	<IDN,b>
+=	<OP,11>
+10	<INT,10>
+;	<SE,24>
+int	<KW,1>
+c	<IDN,c>
+=	<OP,11>
+a	<IDN,a>
+>	<OP,12>
+b	<IDN,b>
+;	<SE,24>
+int	<KW,1>
+d	<IDN,d>
+=	<OP,11>
+a	<IDN,a>
+>=	<OP,16>
+5	<INT,5>
+;	<SE,24>
+int	<KW,1>
+e	<IDN,e>
+=	<OP,11>
+a	<IDN,a>
+<	<OP,13>
+b	<IDN,b>
+;	<SE,24>
+int	<KW,1>
+f	<IDN,f>
+=	<OP,11>
+a	<IDN,a>
+<=	<OP,15>
+5	<INT,5>
+;	<SE,24>
+int	<KW,1>
+g	<IDN,g>
+=	<OP,11>
+(	<SE,20>
+a	<IDN,a>
+==	<OP,14>
+5	<INT,5>
+)	<SE,21>
+;	<SE,24>
+int	<KW,1>
+h	<IDN,h>
+=	<OP,11>
+(	<SE,20>
+a	<IDN,a>
+!=	<OP,17>
+b	<IDN,b>
+)	<SE,21>
+;	<SE,24>
+int	<KW,1>
+i	<IDN,i>
+=	<OP,11>
+(	<SE,20>
+a	<IDN,a>
+>	<OP,12>
+0	<INT,0>
+)	<SE,21>
+&&	<OP,18>
+(	<SE,20>
+b	<IDN,b>
+>	<OP,12>
+0	<INT,0>
+)	<SE,21>
+;	<SE,24>
+int	<KW,1>
+j	<IDN,j>
+=	<OP,11>
+(	<SE,20>
+a	<IDN,a>
+>	<OP,12>
+10	<INT,10>
+)	<SE,21>
+||	<OP,19>
+(	<SE,20>
+b	<IDN,b>
+>	<OP,12>
+5	<INT,5>
+)	<SE,21>
+;	<SE,24>
+return	<KW,3>
+a	<IDN,a>
++	<OP,6>
+b	<IDN,b>
+;	<SE,24>
+}	<SE,23>
+EOF	<EOF,EOF>
+
+=== Syntax Analysis Result ===
+SUCCESS: Syntax analysis completed!
+
+Reduction sequence: output/parser_tests/test07_reductions.txt
+AST: output/parser_tests/test07_ast.txt
+
+=== Compilation Complete ===

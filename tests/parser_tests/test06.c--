@@ -1,0 +1,16 @@
+// Test 06: Binary and Complex Expressions
+// 覆盖要求：⑦ 二元运算表达式 ⑧ 单目运算 ⑨ 复合运算表达式
+
+int main() {
+    int a = 3 + 4;
+    int b = a * 2;
+    int c = (a + b) * 3;
+    
+    int d = -5;
+    int e = +10;
+    int f = !0;
+    
+    int g = (a + b) * (c - d) / 2;
+    
+    return g;
+}

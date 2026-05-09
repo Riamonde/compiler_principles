@@ -1,0 +1,8 @@
+// Test 09: Syntax Error Test
+// 测试要求：⑤ 能够输出语法错误信息
+
+int main() {
+    int a = 10
+    int b = 20;  // 缺少分号，应该有语法错误
+    return a + b;
+}

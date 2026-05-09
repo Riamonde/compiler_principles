@@ -1,0 +1,3 @@
+name	type	line	col
+a	IDN	2	7
+b	IDN	2	15

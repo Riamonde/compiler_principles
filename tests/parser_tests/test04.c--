@@ -1,0 +1,15 @@
+// Test 04: Variable Assignment
+// 覆盖要求：④ 变量赋值传递（已声明的情况）（a = 3;/a = b;）
+
+int main() {
+    int a;
+    int b;
+    int c;
+    
+    a = 3;
+    b = 5;
+    c = a;
+    c = b;
+    
+    return 0;
+}
